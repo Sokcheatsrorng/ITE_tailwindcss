@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>First Project</title>
+    <!-- link output.css style into the html project -->
+    <link rel="stylesheet" href="./style/output.css" />
+  </head>
+  <body>
+    <div
+      class="bg-white dark:bg-gray-800 rounded-lg px-6 py-8 ring shadow-xl ring-gray-900/5"
+    >
+      <div>
+        <span
+          class="inline-flex items-center justify-center rounded-md bg-indigo-500 p-2 shadow-lg"
+        >
+          <svg class="h-6 w-6 stroke-white"></svg>
+        </span>
+      </div>
+      <h3
+        class="text-gray-900 dark:text-white mt-5 text-base font-medium tracking-tight"
+      >
+        Writes upside-down
+      </h3>
+      <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm">
+        The Zero Gravity Pen can be used to write in any orientation, including
+        upside-down. It even works in outer space.
+      </p>
+    </div>
+
+    <button id="toggleLightandDark">🌚</button>
+  </body>
+
+  <script>
+    // initialize darkmode
+
+    function initialize() {
+      if (
+        document.documentElement.classList.toggle(
+          "dark",
+          localStorage.theme === "dark" ||
+            (!("theme" in localStorage) &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches),
+        )
+      ) {
+        document.documentElement.classList.add("dark");
+      }else{
+        document.documentElement.classList.remove("dark");
+      }
+    }
+
+    // button for tracking dark and lightmode
+    const btnDarkMode = document.getElementById("toggleLightandDark");
+
+    btnDarkMode.addEventListener("click", () => {
+      //   alert("hello");
+      var isDarkMode = btnDarkMode.classList.toggle("dark");
+      console.log("The valueof darkMode: ", isDarkMode);
+
+      //    window.location.reload();
+
+      if (isDarkMode) {
+        localStorage.theme = "dark";
+        // window.location.reload();
+      } else {
+        localStorage.theme = "light";
+        // window.location.reload();
+      }
+    }
+);
+    initialize();
+  </script>
+</html>
